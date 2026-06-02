@@ -1,0 +1,556 @@
+Here's your complete single-file HTML website! 🎳💕
+
+``html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Very Important Question 🎳</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap');
+
+    , ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink:       #f4a7b9;
+      --pink-dark:  #e07a9a;
+      --pink-light: #fce4ec;
+      --cream:      #fff8f0;
+      --cream-dark: #fdebd0;
+      --brown:      #7b4f3a;
+      --text:       #5a3040;
+      --white:      #ffffff;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    / ── FLOATING SMILES ── /
+    .smile-layer {
+      position: fixed; inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .smile {
+      position: absolute;
+      font-size: clamp(1rem, 3vw, 1.6rem);
+      opacity: 0;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) rotate(0deg);   opacity: 0; }
+      10%  { opacity: .55; }
+      90%  { opacity: .45; }
+      100% { transform: translateY(-10vh)  rotate(360deg); opacity: 0; }
+    }
+
+    / ── PROGRESS BAR ── /
+    #progress-wrap {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: 6px; background: var(--pink-light);
+      z-index: 100;
+    }
+    #progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pink), var(--pink-dark));
+      transition: width .5s cubic-bezier(.4,0,.2,1);
+      border-radius: 0 4px 4px 0;
+    }
+
+    / ── SCREENS ── /
+    .screen {
+      display: none;
+      min-height: 100dvh;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px 48px;
+      position: relative;
+      z-index: 1;
+    }
+    .screen.active { display: flex; }
+
+    / ── CARD ── /
+    .card {
+      background: var(--white);
+      border-radius: 28px;
+      box-shadow: 0 8px 40px rgba(224,122,154,.18), 0 2px 8px rgba(0,0,0,.06);
+      padding: clamp(24px, 6vw, 48px) clamp(20px, 6vw, 44px);
+      max-width: 480px;
+      width: 100%;
+      animation: popIn .55s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(30px) scale(.94); }
+      to   { opacity: 1; transform: translateY(0)    scale(1);   }
+    }
+
+    / ── TYPOGRAPHY ── /
+    h1 { font-family: 'Pacifico', cursive; font-size: clamp(1.6rem, 6vw, 2.4rem); color: var(--pink-dark); margin-bottom: 8px; }
+    h2 { font-family: 'Pacifico', cursive; font-size: clamp(1.25rem, 5vw, 1.8rem); color: var(--pink-dark); margin-bottom: 16px; line-height: 1.3; }
+    p  { font-size: clamp(.95rem, 3vw, 1.05rem); line-height: 1.65; color: var(--text); }
+
+    .step-label {
+      font-size: .78rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--pink-dark);
+      margin-bottom: 8px;
+    }
+
+    / ── BUGS BUNNY SVG AREA ── /
+    #bugs-wrap {
+      margin-bottom: 18px;
+      animation: bounce 2.2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+
+    / ── BUTTONS ── /
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px;
+      font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 800;
+      border: none; border-radius: 50px; cursor: pointer;
+      padding: 14px 32px;
+      transition: transform .15s, box-shadow .15s, background .2s;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active { transform: scale(.96); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(224,122,154,.45);
+    }
+    .btn-primary:hover { box-shadow: 0 6px 24px rgba(224,122,154,.6); transform: translateY(-2px); }
+
+    .btn-ghost {
+      background: var(--cream-dark);
+      color: var(--brown);
+      box-shadow: 0 2px 8px rgba(0,0,0,.07);
+    }
+    .btn-ghost:hover { background: var(--pink-light); }
+
+    .btn-no {
+      background: #f0f0f0; color: #999;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+      position: absolute;
+      transition: top .22s cubic-bezier(.34,1.56,.64,1),
+                  left .22s cubic-bezier(.34,1.56,.64,1),
+                  opacity .2s;
+    }
+
+    / ── YES/NO WRAPPER ── /
+    #yn-wrap {
+      position: relative; height: 64px; display: flex;
+      align-items: center; gap: 16px; margin-top: 24px;
+    }
+    #btn-yes { position: relative; z-index: 2; }
+    #btn-no  { z-index: 1; top: 0; left: 160px; }
+
+    / ── RADIO OPTIONS ── /
+    .options { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+    .option-label {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--cream); border: 2px solid var(--pink-light);
+      border-radius: 16px; padding: 14px 18px;
+      cursor: pointer; font-weight: 700; font-size: .97rem;
+      transition: border-color .2s, background .2s, transform .15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .option-label:hover, .option-label.selected {
+      border-color: var(--pink-dark); background: var(--pink-light);
+      transform: scale(1.02);
+    }
+    .option-label input { display: none; }
+    .radio-dot {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2.5px solid var(--pink-dark); flex-shrink: 0;
+      background: #fff; transition: background .2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .option-label.selected .radio-dot { background: var(--pink-dark); }
+    .option-label.selected .radio-dot::after {
+      content: ''; width: 8px; height: 8px; border-radius: 50%; background: #fff;
+    }
+
+    / Yes/No radio for Q2 /
+    .yn-radio-wrap { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+    .yn-radio-wrap .option-label { flex: 1; min-width: 120px; justify-content: center; }
+
+    / ── TEXTAREA ── /
+    .styled-textarea {
+      width: 100%; min-height: 100px; resize: vertical;
+      border: 2px solid var(--pink-light); border-radius: 16px;
+      padding: 14px 16px; font-family: 'Nunito', sans-serif;
+      font-size: .97rem; color: var(--text); background: var(--cream);
+      outline: none; margin-top: 16px;
+      transition: border-color .2s;
+    }
+    .styled-textarea:focus { border-color: var(--pink-dark); }
+    .styled-textarea::placeholder { color: #c9a0b0; }
+
+    / ── NAV ROW ── /
+    .nav-row {
+      display: flex; gap: 12px; margin-top: 24px;
+      justify-content: flex-end; flex-wrap: wrap;
+    }
+
+    / ── FINAL SCREEN ── /
+    #screen-final .card { text-align: center; }
+    #screen-final h2 { font-size: clamp(1.4rem, 5vw, 2rem); }
+    .big-emoji { font-size: 4rem; margin: 12px 0; display: block; }
+    .summary-box {
+      background: var(--cream); border-radius: 16px;
+      padding: 16px 20px; margin: 20px 0; text-align: left;
+    }
+    .summary-box p { margin-bottom: 6px; font-size: .92rem; }
+    .summary-box strong { color: var(--pink-dark); }
+
+    / ── CONFETTI CANVAS ── /
+    #confetti-canvas {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 200;
+    }
+
+    / ── RESPONSIVE ── /
+    @media (max-width: 360px) {
+      #btn-no { left: 130px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Confetti -->
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Floating smiles layer -->
+<div class="smile-layer" id="smile-layer"></div>
+
+<!-- Progress bar -->
+<div id="progress-wrap"><div id="progress-bar"></div></div>
+
+<!-- ══════════════════════════════════════
+     SCREEN 0 — WELCOME (Bugs Bunny)
+══════════════════════════════════════ -->
+<div class="screen active" id="screen-welcome">
+  <div class="card" style="text-align:center;">
+
+    <div id="bugs-wrap">
+      <!-- Bugs Bunny SVG — hand-crafted inline -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 240" width="160" height="240" aria-label="Bugs Bunny">
+        <!-- ears -->
+        <ellipse cx="58" cy="58" rx="13" ry="38" fill="#c8a0c8" transform="rotate(-12 58 58)"/>
+        <ellipse cx="58" cy="58" rx="7"  ry="28" fill="#f9b8c8" transform="rotate(-12 58 58)"/>
+        <ellipse cx="102" cy="55" rx="13" ry="38" fill="#c8a0c8" transform="rotate(12 102 55)"/>
+        <ellipse cx="102" cy="55" rx="7"  ry="28" fill="#f9b8c8" transform="rotate(12 102 55)"/>
+        <!-- head -->
+        <ellipse cx="80" cy="110" rx="38" ry="36" fill="#d4b8d4"/>
+        <!-- face white -->
+        <ellipse cx="80" cy="116" rx="26" ry="24" fill="#f5e6f5"/>
+        <!-- eyes -->
+        <circle cx="68" cy="106" r="7" fill="#fff"/>
+        <circle cx="92" cy="106" r="7" fill="#fff"/>
+        <circle cx="69.5" cy="107" r="3.5" fill="#222"/>
+        <circle cx="93.5" cy="107" r="3.5" fill="#222"/>
+        <circle cx="70.5" cy="105.5" r="1.2" fill="#fff"/>
+        <circle cx="94.5" cy="105.5" r="1.2" fill="#fff"/>
+        <!-- nose -->
+        <ellipse cx="80" cy="117" rx="5" ry="3.5" fill="#f48fb1"/>
+        <!-- mouth — smirk -->
+        <path d="M72 122 Q80 130 90 123" stroke="#a05070" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- buck teeth -->
+        <rect x="74" y="126" width="7" height="8" rx="2" fill="#fff" stroke="#ddd" stroke-width=".5"/>
+        <rect x="81.5" y="126" width="7" height="8" rx="2" fill="#fff" stroke="#ddd" stroke-width=".5"/>
+        <!-- cheeks -->
+        <ellipse cx="60" cy="119" rx="9" ry="6" fill="#f9b8c8" opacity=".45"/>
+        <ellipse cx="100" cy="119" rx="9" ry="6" fill="#f9b8c8" opacity=".45"/>
+        <!-- whiskers -->
+        <line x1="46" y1="116" x2="68" y2="119" stroke="#a08090" stroke-width="1.2"/>
+        <line x1="46" y1="120" x2="68" y2="121" stroke="#a08090" stroke-width="1.2"/>
+        <line x1="92" y1="119" x2="114" y2="116" stroke="#a08090" stroke-width="1.2"/>
+        <line x1="92" y1="121" x2="114" y2="120" stroke="#a08090" stroke-width="1.2"/>
+        <!-- body -->
+        <ellipse cx="80" cy="185" rx="32" ry="38" fill="#d4b8d4"/>
+        <!-- tummy -->
+        <ellipse cx="80" cy="190" rx="18" ry="24" fill="#f5e6f5"/>
+        <!-- arms -->
+        <ellipse cx="46" cy="178" rx="10" ry="22" fill="#c8a0c8" transform="rotate(-18 46 178)"/>
+        <ellipse cx="114" cy="178" rx="10" ry="22" fill="#c8a0c8" transform="rotate(18 114 178)"/>
+        <!-- carrot in right hand -->
+        <rect x="117" y="188" width="7" height="22" rx="3.5" fill="#ff9800" transform="rotate(20 117 188)"/>
+        <path d="M116 188 Q120 178 126 182" stroke="#4caf50" stroke-width="2" fill="none"/>
+        <path d="M119 186 Q124 175 130 180" stroke="#4caf50" stroke-width="2" fill="none"/>
+        <!-- legs -->
+        <ellipse cx="66" cy="222" rx="12" ry="16" fill="#c8a0c8"/>
+        <ellipse cx="94" cy="222" rx="12" ry="16" fill="#c8a0c8"/>
+        <!-- feet -->
+        <ellipse cx="62" cy="234" rx="16" ry="8" fill="#b090b8"/>
+        <ellipse cx="96" cy="234" rx="16" ry="8" fill="#b090b8"/>
+      </svg>
+    </div>
+
+    <h1>Eh, what's up doc? 🥕</h1>
+    <p style="margin: 12px 0 24px;">
+      I've got a very important question for you, and I need your full attention.<br/>
+      <em>No carrots were harmed in the making of this page.</em>
+    </p>
+    <button class="btn btn-primary" onclick="goTo(1)">I'm ready! 🎳</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCREEN 1 — Q1: Will you go bowling?
+══════════════════════════════════════ -->
+<div class="screen" id="screen-q1">
+  <div class="card">
+    <div class="step-label">Question 1 of 4</div>
+    <h2>Hi Aneesa, will you go bowling with me? 🎳</h2>
+    <p style="font-size:.9rem; color:#b07090; margin-bottom: 4px;">
+      Choose wisely. (One option may be slightly more clickable than the other…)
+    </p>
+
+    <div id="yn-wrap">
+      <button class="btn btn-primary" id="btn-yes" onclick="handleYes()">
+        Yes! 💕
+      </button>
+      <button class="btn btn-no" id="btn-no"
+        onmouseenter="runAway()" ontouchstart="runAway()">
+        No
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCREEN 2 — Q2: Pick you up?
+══════════════════════════════════════ -->
+<div class="screen" id="screen-q2">
+  <div class="card">
+    <div class="step-label">Question 2 of 4</div>
+    <h2>Will I have the honour of picking you up? 🚗💨</h2>
+
+    <div class="yn-radio-wrap" id="q2-options">
+      <label class="option-label" onclick="selectOption(this,'q2','yes')">
+        <input type="radio" name="q2" value="yes"/>
+        <span class="radio-dot"></span>
+        Yes please! 🥰
+      </label>
+      <label class="option-label" onclick="selectOption(this,'q2','no')">
+        <input type="radio" name="q2" value="no"/>
+        <span class="radio-dot"></span>
+        I'll make my own way 😊
+      </label>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-ghost" onclick="goTo(1)">← Back</button>
+      <button class="btn btn-primary" onclick="nextQ(2)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCREEN 3 — Q3: Dinner?
+══════════════════════════════════════ -->
+<div class="screen" id="screen-q3">
+  <div class="card">
+    <div class="step-label">Question 3 of 4</div>
+    <h2>What are you thinking for dinner? 🍜</h2>
+
+    <div class="options" id="q3-options">
+      <label class="option-label" onclick="selectOption(this,'q3','rosas')">
+        <input type="radio" name="q3" value="rosas"/>
+        <span class="radio-dot"></span>
+        Rosa's Thai 🇹🇭
+      </label>
+      <label class="option-label" onclick="selectOption(this,'q3','thaikun')">
+        <input type="radio" name="q3" value="thaikun"/>
+        <span class="radio-dot"></span>
+        Thaikun 🇹🇭
+      </label>
+      <label class="option-label" onclick="selectOption(this,'q3','tampopo')">
+        <input type="radio" name="q3" value="tampopo"/>
+        <span class="radio-dot"></span>
+        Tampopo 🇹🇭
+      </label>
+      <label class="option-label" onclick="selectOption(this,'q3','etci')">
+        <input type="radio" name="q3" value="etci"/>
+        <span class="radio-dot"></span>
+        Etci Mehmet 🥩
+      </label>
+      <label class="option-label" onclick="selectOption(this,'q3','evelyns')">
+        <input type="radio" name="q3" value="evelyns"/>
+        <span class="radio-dot"></span>
+        Evelyn's 🇹🇭
+      </label>
+      <label class="option-label" onclick="selectOption(this,'q3','zouk')">
+        <input type="radio" name="q3" value="zouk"/>
+        <span class="radio-dot"></span>
+        Zouk 🍛
+      </label>
+      <label class="option-label" onclick="selectOption(this,'q3','habibi')">
+        <input type="radio" name="q3" value="habibi"/>
+        <span class="radio-dot"></span>
+        Habibi 🫙
+      </label>
+      <label class="option-label" onclick="selectOption(this,'q3','noir')">
+        <input type="radio" name="q3" value="noir"/>
+        <span class="radio-dot"></span>
+        Noir 🍛
+      </label>
+      <label class="option-label" onclick="selectOption(this,'q3','nandos')">
+        <input type="radio" name="q3" value="nandos"/>
+        <span class="radio-dot"></span>
+        Nando's 🍗
+      </label>
+      <label class="option-label" onclick="selectOption(this,'q3','dishoom')">
+        <input type="radio" name="q3" value="dishoom"/>
+        <span class="radio-dot"></span>
+        Dishoom 🍛
+      </label>
+      <label class="option-label" onclick="selectOption(this,'q3','onda')">
+        <input type="radio" name="q3" value="onda"/>
+        <span class="radio-dot"></span>
+        Onda Pasta Bar 🍝
+      </label>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-ghost" onclick="goTo(2)">← Back</button>
+      <button class="btn btn-primary" onclick="nextQ(3)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCREEN 4 — Q4: Dessert?
+══════════════════════════════════════ -->
+<div class="screen" id="screen-q4">
+  <div class="card">
+    <div class="step-label">Question 4 of 4</div>
+    <h2>Any suggestions for dessert? 🍨</h2>
+    <p style="margin-bottom:0;">I'm all ears — Bugs Bunny approved. Tell me what you fancy!</p>
+
+    <textarea
+      class="styled-textarea"
+      id="q4-text"
+      placeholder="e.g. gelato, churros, somewhere nice… anything! ✨"
+      maxlength="300"
+    ></textarea>
+
+    <div class="nav-row">
+      <button class="btn btn-ghost" onclick="goTo(3)">← Back</button>
+      <button class="btn btn-primary" onclick="submitForm()">Let's go! 🎳💕</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCREEN 5 — FINAL
+══════════════════════════════════════ -->
+<div class="screen" id="screen-final">
+  <div class="card">
+    <span class="big-emoji">🎳🎉💕</span>
+    <h2>It's a date, Aneesa!</h2>
+    <p>This is going to be so much fun. Here's what we've got planned:</p>
+
+    <div class="summary-box" id="summary-box"></div>
+
+    <p style="font-size:.88rem; color:#b07090; margin-top:8px;">
+      Your answers have been sent — see you on the lanes! 🥳
+    </p>
+  </div>
+</div>
+
+<script>
+/ ══════════════════════════════
+   STATE
+══════════════════════════════ /
+const answers = { q2: '', q3: '', q4: '' };
+const TOTAL_STEPS = 5; // screens 0-4, progress shown for 1-4
+
+const screenIds = ['screen-welcome','screen-q1','screen-q2','screen-q3','screen-q4','screen-final'];
+let currentScreen = 0;
+
+/ ══════════════════════════════
+   NAVIGATION
+══════════════════════════════ /
+function goTo(idx) {
+  document.getElementById(screenIds[currentScreen]).classList.remove('active');
+  currentScreen = idx;
+  document.getElementById(screenIds[currentScreen]).classList.add('active');
+  updateProgress(idx);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress(idx) {
+  // progress shows 0→100 across screens 1-4
+  const pct = idx <= 0 ? 0 : Math.min(100, Math.round((idx / 4)  100));
+  document.getElementById('progress-bar').style.width = pct + '%';
+}
+
+/ ══════════════════════════════
+   Q1 — YES / NO RUNAWAY
+══════════════════════════════ /
+function handleYes() {
+  goTo(2);
+}
+
+let noJumps = 0;
+function runAway() {
+  const btn  = document.getElementById('btn-no');
+  const wrap = document.getElementById('yn-wrap');
+  const wW   = wrap.offsetWidth;
+  const wH   = wrap.offsetHeight;
+  const bW   = btn.offsetWidth;
+  const bH   = btn.offsetHeight;
+
+  noJumps++;
+  const maxX = wW - bW - 8;
+  const maxY = wH - bH - 4;
+  const newL = Math.max(0, Math.min(maxX, Math.random()  (maxX + 80) - 20));
+  const newT = Math.max(-16, Math.min(maxY + 16, Math.random()  60 - 20));
+
+  btn.style.left = newL + 'px';
+  btn.style.top  = newT + 'px';
+
+  if (noJumps >= 5) {
+    btn.style.opacity = '0';
+    btn.style.pointerEvents = 'none';
+  }
+}
+
+/ ══════════════════════════════
+   RADIO SELECTION
+══════════════════════════════ /
+function selectOption(label, group, val) {
+  document.querySelectorAll(#q${group.replace('q','')}-options .option-label`)
+    .forEach(l => l.classList.remove('selected'));
+  label.classList.add('selected');
+  answers[group] = val;
+}
+
+/ ══════════════════════════════
+   NEXT GUARD
+══════════════════════════════ /
+const friendlyNames = {
+  // q2
+  yes:     "Yes, pick me up! 🥰",
+  no:      "I'll make my own way 😊",
+  // q3
+  rosas:   "Rosa's Thai 🇹🇭",
+  thaikun: "Thaikun 🇹🇭",
+  tampopo: "Tampopo 🇹🇭",
+  etci:    "Etci
