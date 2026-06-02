@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Very Important Question 🎳</title>
+<style>
+  @import url('[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@300;400;600;700&display=swap)');
+
+  :root {
+    --pink: #f48fb1;
+    --pink-light: #fce4ec;
+    --pink-deep: #e91e8c;
+    --cream: #fff8f0;
+    --cream-dark: #fdebd0;
+    --text: #5d4037;
+    --accent: #f06292;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Floating smiles ── */
+  .float-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .smile {
+    position: absolute;
+    font-size: 1.4rem;
+    animation: floatUp linear infinite;
+    opacity: 0;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.4; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ── Progress bar ── */
+  .progress-wrap {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    height: 6px;
+    background: var(--pink-light);
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--pink-deep));
+    width: 0%;
+    transition: width 0.6s cubic-bezier(.4,0,.2,1);
+    border-radius: 0 3px 3px 0;
+  }
+
+  /* ── Screens ── */
+  .screen {
+    display: none;
+    min-height: 100vh;
+    padding: 80px 20px 40px;
+    position: relative;
+    z-index: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.6s ease;
+  }
+  .screen.active { display: flex; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Card ── */
+  .card {
+    background: white;
+    border-radius: 24px;
+    padding: 36px 28px;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 8px 32px rgba(244,143,177,0.18);
+    text-align: center;
+  }
+
+  /* ── Welcome screen ── */
+  .bowling-emoji { font-size: 4rem; animation: bounce 1.2s ease infinite alternate; display: block; margin-bottom: 12px; }
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-14px); }
+  }
+  .card h1 {
+    font-family: 'Pacifico', cursive;
+    color: var(--accent);
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    margin-bottom: 10px;
+  }
+  .card .sub {
+    color: #a0867c;
+    font-size: 0.95rem;
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-block;
+    padding: 14px 36px;
+    border-radius: 50px;
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--pink), var(--pink-deep));
+    color: white;
+    box-shadow: 0 4px 16px rgba(233,30,140,0.25);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(233,30,140,0.3); }
+
+  .btn-yes {
+    background: linear-gradient(135deg, #f48fb1, #e91e8c);
+    color: white;
+    box-shadow: 0 4px 16px rgba(233,30,140,0.25);
+    padding: 16px 48px;
+    font-size: 1.1rem;
+  }
+  .btn-yes:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 8px 28px rgba(233,30,140,0.35); }
+
+  /* ── Q1: Floating NO ── */
+  #q1-no {
+    position: fixed;
+    padding: 10px 24px;
+    border-radius: 50px;
+    border: 2px solid var(--pink);
+    background: white;
+    color: var(--pink-deep);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: default;
+    z-index: 200;
+    transition: font-size 0.3s;
+    pointer-events: auto;
+    user-select: none;
+  }
+
+  /* ── Question screens ── */
+  .q-number {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 8px;
+  }
+  .q-text {
+    font-size: clamp(1.1rem, 4vw, 1.4rem);
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 24px;
+    line-height: 1.4;
+  }
+
+  /* ── Yes / No row ── */
+  .answer-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  /* ── Radio options (dinner) ── */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 24px;
+    text-align: left;
+  }
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--pink-light);
+    border-radius: 12px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+    transition: background 0.2s, transform 0.15s;
+    border: 2px solid transparent;
+  }
+  .option-label input { display: none; }
+  .option-label:hover { background: #f8bbd0; transform: scale(1.03); }
+  .option-label.selected { background: #f48fb1; color: white; border-color: var(--pink-deep); }
+
+  /* ── Dessert textarea ── */
+  .dessert-input {
+    width: 100%;
+    border: 2px solid var(--pink-light);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--cream);
+    resize: vertical;
+    min-height: 90px;
+    outline: none;
+    transition: border-color 0.2s;
+    margin-bottom: 20px;
+  }
+  .dessert-input:focus { border-color: var(--pink); }
+
+  /* ── Celebration screen ── */
+  #celebrate .card h1 { font-size: clamp(1.8rem, 6vw, 2.5rem); }
+  .celebrate-details {
+    background: var(--pink-light);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 20px 0;
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: var(--text);
+  }
+  .celebrate-details strong { color: var(--pink-deep); }
+
+  /* ── Confetti canvas ── */
+  #confetti-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* ── Q2 pickup ── */
+  .yn-btn {
+    padding: 14px 40px;
+    border-radius: 50px;
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .yn-yes { background: linear-gradient(135deg, var(--pink), var(--pink-deep)); color: white; box-shadow: 0 4px 14px rgba(233,30,140,0.25); }
+  .yn-yes:hover { transform: translateY(-2px); }
+  .yn-no-soft { background: var(--cream-dark); color: var(--text); border: 2px solid var(--pink-light); }
+  .yn-no-soft:hover { background: #fce4ec; }
+
+  /* ── Decorative hearts ── */
+  .hearts { font-size: 1.2rem; letter-spacing: 4px; margin-bottom: 8px; opacity: 0.7; }
+
+  /* ── Step dots ── */
+  .dots {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--pink-light);
+    transition: background 0.3s, transform 0.3s;
+  }
+  .dot.active { background: var(--pink-deep); transform: scale(1.3); }
+  .dot.done  { background: var(--pink); }
+
+  @media (max-width: 360px) {
+    .options-grid { grid-template-columns: 1fr; }
+    .card { padding: 28px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating smiles -->
+<div class="float-container" id="floatContainer"></div>
+
+<!-- Progress bar -->
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+<!-- Confetti canvas -->
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Floating NO button for Q1 -->
+<button id="q1-no" style="display:none">Nope 🚫</button>
+
+<!-- ══════════════ WELCOME ══════════════ -->
+<div class="screen active" id="welcome">
+  <div class="card">
+    <span class="bowling-emoji">🎳</span>
+    <div class="hearts">💕 💕 💕</div>
+    <h1>Hey Aneesa!</h1>
+    <p class="sub">I've got a very important question for you...<br>It'll only take a second, I promise 🙈</p>
+    <button class="btn btn-primary" onclick="goTo('q1')">I'm ready! →</button>
+  </div>
+</div>
+
+<!-- ══════════════ Q1 ══════════════ -->
+<div class="screen" id="q1">
+  <div class="card">
+    <div class="dots">
+      <div class="dot active" id="dot1"></div>
+      <div class="dot" id="dot2"></div>
+      <div class="dot" id="dot3"></div>
+      <div class="dot" id="dot4"></div>
+    </div>
+    <div class="q-number">Question 1 of 4</div>
+    <div class="q-text">Hii Aneesa,<br>will you go bowling with me? 🎳</div>
+    <div class="hearts">🎀</div>
+    <div class="answer-row" style="margin-top:16px">
+      <button class="btn btn-yes" onclick="answerQ1()">Yes!! 🥰</button>
+    </div>
+    <p style="font-size:0.75rem;color:#c9a0a8;margin-top:18px">* the other button is just being shy</p>
+  </div>
+</div>
+
+<!-- ══════════════ Q2 ══════════════ -->
+<div class="screen" id="q2">
+  <div class="card">
+    <div class="dots">
+      <div class="dot done"></div>
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+    <div class="q-number">Question 2 of 4</div>
+    <span style="font-size:2.2rem;display:block;margin-bottom:10px">🚗💨</span>
+    <div class="q-text">Will I have the honour of picking you up?</div>
+    <div class="answer-row" style="gap:14px;flex-wrap:wrap">
+      <button class="yn-btn yn-yes" onclick="answerQ2('yes')">Yes please! 🥺</button>
+      <button class="yn-btn yn-no-soft" onclick="answerQ2('no')">I'll make my way 😊</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ Q3 ══════════════ -->
+<div class="screen" id="q3">
+  <div class="card">
+    <div class="dots">
+      <div class="dot done"></div>
+      <div class="dot done"></div>
+      <div class="dot active"></div>
+      <div class="dot"></div>
+    </div>
+    <div class="q-number">Question 3 of 4</div>
+    <span style="font-size:2.2rem;display:block;margin-bottom:10px">🍽️</span>
+    <div class="q-text">What are you thinking for dinner?</div>
+
+    <div class="options-grid" id="dinnerGrid">
+      <label class="option-label"><input type="radio" name="dinner" value="Rosa's Thai (Thai Food)">🌶️ Rosa's Thai</label>
+      <label class="option-label"><input type="radio" name="dinner" value="Thaikun (Thai Food)">🍜 Thaikun</label>
+      <label class="option-label"><input type="radio" name="dinner" value="Tampopo (Thai Food)">🥢 Tampopo</label>
+      <label class="option-label"><input type="radio" name="dinner" value="Etci Mehmet (Steak House)">🥩 Etci Mehmet</label>
+      <label class="option-label"><input type="radio" name="dinner" value="Evelyns (Thai Place)">🌺 Evelyns</label>
+      <label class="option-label"><input type="radio" name="dinner" value="Zouk (Indian)">🍛 Zouk</label>
+      <label class="option-label"><input type="radio" name="dinner" value="Habibi (Middle Eastern)">🧆 Habibi</label>
+      <label class="option-label"><input type="radio" name="dinner" value="Noir (Indian)">✨ Noir</label>
+      <label class="option-label"><input type="radio" name="dinner" value="Nandos">🍗 Nandos</label>
+      <label class="option-label"><input type="radio" name="dinner" value="Dishoom (Indian)">🫕 Dishoom</label>
+      <label class="option-label" style="grid-column:1/-1"><input type="radio" name="dinner" value="Onda Pasta Bar">🍝 Onda Pasta Bar</label>
+    </div>
+
+    <button class="btn btn-primary" id="q3next" onclick="answerQ3()" style="opacity:0.5;pointer-events:none">Next →</button>
+  </div>
+</div>
+
+<!-- ══════════════ Q4 ══════════════ -->
+<div class="screen" id="q4">
+  <div class="card">
+    <div class="dots">
+      <div class="dot done"></div>
+      <div class="dot done"></div>
+      <div class="dot done"></div>
+      <div class="dot active"></div>
+    </div>
+    <div class="q-number">Question 4 of 4</div>
+    <span style="font-size:2.2rem;display:block;margin-bottom:10px">🍰</span>
+    <div class="q-text">Any suggestions for dessert? 🍨</div>
+    <textarea class="dessert-input" id="dessertInput" placeholder="Ooh I'd love... 🍦"></textarea>
+    <button class="btn btn-primary" onclick="answerQ4()">Submit 💌</button>
+  </div>
+</div>
+
+<!-- ══════════════ CELEBRATE ══════════════ -->
+<div class="screen" id="celebrate">
+  <div class="card" id="celebCard">
+    <span style="font-size:3.5rem;display:block;margin-bottom:8px">🎳🎉</span>
+    <h1>It's a date!!</h1>
+    <p class="sub">Can't wait, Aneesa 🥰</p>
+    <div class="celebrate-details" id="celebDetails"></div>
+    <div class="hearts">💕 💕 💕</div>
+    <p style="font-size:0.78rem;color:#c9a0a8;margin-top:12px">Hamza has been notified — see you on the lanes! 🎳</p>
+  </div>
+</div>
+
+<script>
+// ── State ──
+const state = { pickup: '', dinner: '', dessert: '' };
+let noClickCount = 0;
+
+// ── Floating smiles ──
+const smileChars = ['😊','😄','🥰','😍','💕','🎳','🌸','✨','🥺','😁'];
+const container = document.getElementById('floatContainer');
+for (let i = 0; i < 18; i++) spawnSmile();
+
+function spawnSmile() {
+  const el = document.createElement('div');
+  el.className = 'smile';
+  el.textContent = smileChars[Math.floor(Math.random() * smileChars.length)];
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.animationDuration = (7 + Math.random() * 10) + 's';
+  el.style.animationDelay = (Math.random() * 12) + 's';
+  el.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+  container.appendChild(el);
+}
+
+// ── Progress ──
+const steps = ['welcome','q1','q2','q3','q4','celebrate'];
+function setProgress(screenId) {
+  const idx = steps.indexOf(screenId);
+  const pct = idx === 0 ? 0 : Math.round((idx / (steps.length - 1)) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  setProgress(id);
+  window.scrollTo(0,0);
+}
+
+// ── Q1: Floating NO ──
+const noBtn = document.getElementById('q1-no');
+let noX = 0, noY = 0;
+
+document.getElementById('q1').addEventListener('animationend', () => {}, {once:true});
+
+function showFloatingNo() {
+  noBtn.style.display = 'block';
+  placeNoRandom();
+}
+function hideFloatingNo() { noBtn.style.display = 'none'; }
+
+function placeNoRandom() {
+  const margin = 80;
+  const maxX = window.innerWidth  - noBtn.offsetWidth  - margin;
+  const maxY = window.innerHeight - noBtn.offsetHeight - margin;
+  noX = margin + Math.random() * Math.max(0, maxX - margin);
+  noY = margin + Math.random() * Math.max(0, maxY - margin);
+  noBtn.style.left = noX + 'px';
+  noBtn.style.top  = noY + 'px';
+  noBtn.style.position = 'fixed';
+}
+
+noBtn.addEventListener('mouseover', escapeNo);
+noBtn.addEventListener('touchstart', escapeNo, {passive:true});
+noBtn.addEventListener('click', () => { noClickCount++; escapeNo(); });
+
+function escapeNo() {
+  noClickCount++;
+  if (noClickCount > 4) {
+    noBtn.style.fontSize = '0.5rem';
+    noBtn.style.opacity = '0.3';
+  }
+  placeNoRandom();
+}
+
+// Show NO when Q1 is visited
+const q1Observer = new MutationObserver(() => {
+  if (document.getElementById('q1').classList.contains('active')) showFloatingNo();
+  else hideFloatingNo();
+});
+q1Observer.observe(document.getElementById('q1'), {attributes:true, attributeFilter:['class']});
+
+function answerQ1() {
+  hideFloatingNo();
+  goTo('q2');
+}
+
+// ── Q2 ──
+function answerQ2(val) {
+  state.pickup = val === 'yes' ? 'Yes please! 🥺' : 'I\'ll make my own way 😊';
+  goTo('q3');
+}
+
+// ── Q3: radio highlight ──
+document.querySelectorAll('#dinnerGrid .option-label').forEach(lbl => {
+  lbl.addEventListener('click', () => {
+    document.querySelectorAll('#dinnerGrid .option-label').forEach(l => l.classList.remove('selected'));
+    lbl.classList.add('selected');
+    state.dinner = lbl.querySelector('input').value;
+    const btn = document.getElementById('q3next');
+    btn.style.opacity = '1';
+    btn.style.pointerEvents = 'auto';
+  });
+});
+
+function answerQ3() {
+  if (!state.dinner) return;
+  goTo('q4');
+}
+
+// ── Q4 ──
+function answerQ4() {
+  state.dessert = document.getElementById('dessertInput').value.trim() || 'No preference / surprise me!';
+  buildCelebration();
+  goTo('celebrate');
+  launchConfetti();
+  sendEmail();
+}
+
+// ── Celebration details ──
+function buildCelebration() {
+  const d = document.getElementById('celebDetails');
+  const pickup = state.pickup === 'Yes please! 🥺'
+    ? '🚗 Pickup: <strong>Yes — Hamza\'s got you!</strong>'
+    : '🚗 Getting there: <strong>Separately 😊</strong>';
+  d.innerHTML = `
+    <div>${pickup}</div>
+    <div>🍽️ Dinner: <strong>${state.dinner}</strong></div>
+    <div>🍰 Dessert: <strong>${state.dessert}</strong></div>
+  `;
+}
+
+// ── Confetti ──
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const colors = ['#f48fb1','#e91e8c','#fce4ec','#fff176','#f06292','#f8bbd0','#ff80ab'];
+  const pieces = Array.from({length:150}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height - canvas.height,
+    r: 4 + Math.random() * 7,
+    d: 1 + Math.random() * 3,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    tilt: Math.random() * 10 - 10,
+    tiltAngle: 0,
+    tiltSpeed: 0.05 + Math.random() * 0.1
+  }));
+
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p => {
+      ctx.beginPath();
+      ctx.lineWidth = p.r;
+      ctx.strokeStyle = p.color;
+      ctx.moveTo(p.x + p.tilt + p.r/4, p.y);
+      ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r/4);
+      ctx.stroke();
+      p.y += p.d;
+      p.tiltAngle += p.tiltSpeed;
+      p.tilt = Math.sin(p.tiltAngle) * 12;
+      if (p.y > canvas.height) { p.y = -20; p.x = Math.random() * canvas.width; }
+    });
+    frame++;
+    if (frame < 300) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+
+// ── Email via mailto (FormSubmit fallback for real sending) ──
+function sendEmail() {
+  const to      = 'hamza.yousaf.spm@outlook.com';
+  const subject = encodeURIComponent('🎳 Aneesa said YES!!');
+  const body    = encodeURIComponent(
+    `She said YES! Here are the details:\n\n` +
+    `Pickup: ${state.pickup}\n` +
+    `Dinner: ${state.dinner}\n` +
+    `Dessert: ${state.dessert}\n\n` +
+    `Time to plan the perfect date! 🎉`
+  );
+
+  // Silently open mailto (works on mobile too)
+  const link = document.createElement('a');
+  link.href = `mailto:${to}?subject=${subject}&body=${body}`;
+  link.style.display = 'none';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+// ── Resize confetti canvas ──
+window.addEventListener('resize', () => {
+  const c = document.getElementById('confetti-canvas');
+  c.width = window.innerWidth;
+  c.height = window.innerHeight;
+});
+</script>
+</body>
+</html>
